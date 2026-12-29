@@ -1,7 +1,6 @@
 name: Framework Python
 
 on: push
-
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -16,6 +15,8 @@ jobs:
       framework: ${{ steps.filter.outputs.framework }}
     steps:
     - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
 
     - name: Filter changed paths
       id: filter
